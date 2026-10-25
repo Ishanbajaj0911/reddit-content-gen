@@ -1,7 +1,7 @@
 # Reddit-style content generator: plan, data analysis and model choice
 
 **Repository:** https://github.com/Ishanbajaj0911/reddit-content-gen (private)  
-**Model weights:** GitHub release `v0.1.0` on the same repository (`reddit-writer.q4_k_m.gguf`, 0.99 GB, plus `Modelfile`).  
+**Model weights:** GitHub release `v0.1.0` on the same repository: `reddit-writer.q8_0.gguf` (1.6 GB, recommended) with `Modelfile`, or `reddit-writer.q4_k_m.gguf` (0.99 GB, light) with `Modelfile-light`.  
 **Run it:** download both files into one folder, then `ollama create reddit-writer -f Modelfile` and `ollama run reddit-writer "Write a Reddit comment for r/AskReddit."`
 
 Task: build a content-generation model from the Kaggle dataset
@@ -188,8 +188,8 @@ staying on the subreddit's topic because it is a much stronger base model. Neith
 the other on everything. Full samples: `outputs/eval_results.md`; baseline few-shot samples:
 `outputs/baseline_qwen3.5-4b.md`.
 
-**Final model delivered today: `reddit-writer`** (Ollama, 0.99 GB, GGUF Q4_K_M, file
-`outputs/reddit-writer.q4_k_m.gguf`, adapter in `outputs/local_lora_1p5b/adapter`). It is the
+**Final model delivered today: `reddit-writer`** (Ollama; shipped as GGUF q8_0 at 1.6 GB, recommended, and
+Q4_K_M at 0.99 GB, light; files `outputs/reddit-writer.q8_0.gguf` and `outputs/reddit-writer.q4_k_m.gguf`, adapter in `outputs/local_lora_1p5b/adapter`). It is the
 fine-tuned content generator that runs entirely on this laptop. For the highest-quality output right
 now, the app also offers stock `qwen3.5:4b` with few-shot examples. The step that combines both
 strengths is the Qwen3.5-4B QLoRA run on Kaggle (notebook ready, regenerated SFT data in `data/sft/`).
