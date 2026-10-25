@@ -1,0 +1,38 @@
+[project]
+name = "reddit-content-gen"
+version = "0.1.0"
+description = "Reddit-style content generator: EDA, SFT data prep, Ollama baseline, Unsloth fine-tune"
+authors = [
+    { name = "Ishan Bajaj", email = "ibajaj0911@gmail.com" }
+]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "accelerate>=1.15.0",
+    "bitsandbytes>=0.50.2",
+    "datasets>=5.1.0",
+    "gguf>=0.19.0",
+    "huggingface-hub>=2.3.0",
+    "liac-arff>=2.5.0",
+    "matplotlib>=3.11.2",
+    "ollama>=0.6.3",
+    "pandas>=3.1.0",
+    "peft>=0.21.2",
+    "protobuf>=7.36.2",
+    "pyarrow>=26.0.0",
+    "scikit-learn>=1.9.1",
+    "sentencepiece>=0.2.2",
+    "streamlit>=1.66.1",
+    "tabulate>=0.10.0",
+    "torch>=2.11.0",
+    "tqdm>=4.70.1",
+    "transformers>=5.20.2",
+    "trl>=1.16.0",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

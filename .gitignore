@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# large artifacts
+data/
+models/
+outputs/local_lora/
+outputs/*.gguf
+tools/
+outputs/local_lora_1p5b/
+outputs/_merge_dryrun/
+outputs/*.log
+outputs/Modelfile.qwen2.5-0.5b-stock
+share/
