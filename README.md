@@ -1,5 +1,9 @@
 # Reddit-style content generator: plan, data analysis and model choice
 
+**Repository:** https://github.com/Ishanbajaj0911/reddit-content-gen (private)  
+**Model weights:** GitHub release `v0.1.0` on the same repository (`reddit-writer.q8_0.gguf`, 1.6 GB, plus `Modelfile`).  
+**Run it:** download both files into one folder, then `ollama create reddit-writer -f Modelfile` and `ollama run reddit-writer "Write a Reddit comment for r/AskReddit."`
+
 Task: build a content-generation model from the Kaggle dataset
 "1 million Reddit comments from 40 subreddits" (smagnan), served through Ollama.
 
