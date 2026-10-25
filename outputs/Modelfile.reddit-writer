@@ -1,4 +1,4 @@
-FROM ./reddit-writer.q8_0.gguf
+FROM ./reddit-writer.q4_k_m.gguf
 TEMPLATE """{{- if .System }}<|im_start|>system
 {{ .System }}<|im_end|>
 {{ end }}{{- range .Messages }}{{- if ne .Role "system" }}<|im_start|>{{ .Role }}
