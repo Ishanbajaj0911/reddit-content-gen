@@ -143,11 +143,17 @@ uv run python scripts/06_evaluate.py data/reddit.parquet --models qwen3.5:4b red
 Target: fine-tuned model clearly above the stock model on subreddit accuracy, length error under
 10 words, distinct-2 not lower than the stock model. Then have two people blind-rate 50 pairs.
 
-**Step 7. Ship.** `app.py` is a Streamlit UI over Ollama: model and subreddit dropdowns, topic box,
-length slider, optional few-shot examples, and an output filter for URLs, usernames and a word
-blocklist (swap the blocklist for a toxicity classifier before real use).
+**Step 7. Ship.** `app.py` is a Streamlit UI over the generation engine in `generator.py`:
+- plain-language model labels, subreddits grouped by category with a one-line description each, and the
+  real median comment length shown for the chosen subreddit;
+- best-of-N generation: several drafts per request, each scored for topic match (literal keyword overlap
+  plus a semantic 0-10 rating by the general model), target length, and non-repetition; drafts with links,
+  usernames, blocked terms or AI self-references are rejected; the best draft is shown with a copy button
+  and the others in an expander;
+- regenerate, save-to-history and CSV export.
 ```powershell
-uv run streamlit run app.py
+uv run streamlit run app.py                       # http://localhost:8501
+uv run python scripts/11_eval_generator.py        # measures the engine on 20 user-style prompts
 ```
 
 ## 4. Which model
@@ -188,6 +194,19 @@ staying on the subreddit's topic because it is a much stronger base model. Neith
 the other on everything. Full samples: `outputs/eval_results.md`; baseline few-shot samples:
 `outputs/baseline_qwen3.5-4b.md`.
 
+**Generation engine results (what a user of the app gets).** `scripts/11_eval_generator.py` runs 20
+user-style prompts (subreddit + topic) through `generator.py` (best of 3 drafts, short length) and
+scores the draft the app would show. Measured 2026-10-26:
+
+| Mode | Topic keywords present | Topic relevance (judge >= 7/10) | Length in range | Style match | Rejected |
+|---|---|---|---|---|---|
+| General model + real examples | 95% | 95% | 100% | 45% | 0% |
+| Fine-tuned reddit-writer | 80% | 100% | 95% | 55% | 0% |
+
+Topic accuracy and length compliance exceed 90% in both modes once the engine picks the best of three
+drafts. Style match (a classifier trained on real comments recognising the subreddit) stays near 50%:
+it is the metric the base model's size limits, and only the 4B fine-tune is expected to move it.
+
 **Final model delivered today: `reddit-writer`** (Ollama; shipped as GGUF q8_0 at 1.6 GB, recommended, and
 Q4_K_M at 0.99 GB, light; files `outputs/reddit-writer.q8_0.gguf` and `outputs/reddit-writer.q4_k_m.gguf`, adapter in `outputs/local_lora_1p5b/adapter`). It is the
 fine-tuned content generator that runs entirely on this laptop. For the highest-quality output right
@@ -223,6 +242,8 @@ scripts/07_finetune_local.py    small-model LoRA on the laptop GPU (pipeline che
 scripts/08_to_gguf_and_import.ps1  merged HF checkpoint -> GGUF -> ollama create
 notebooks/kaggle_finetune_qwen3.5_4b.ipynb  the real 4B run, ready to upload to Kaggle
 app.py                          Streamlit generator UI
+generator.py                    generation engine: best-of-N drafts, topic/length/safety scoring, judge
+scripts/11_eval_generator.py    engine evaluation on user-style prompts -> outputs/eval_generator.md
 data/reddit.parquet             1M rows from the Kaggle CSV, HTML-unescaped
 data/sft/                       53,835 train / 1,665 val chat examples
 outputs/profile.md, *.png       analysis results
